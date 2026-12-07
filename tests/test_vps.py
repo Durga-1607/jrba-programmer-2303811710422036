@@ -113,3 +113,7 @@ def test_hub_status_count_and_iteration():
 def test_round_up_kg_rounds_up():
     import billing
     assert billing.round_up_kg(2.3) == 3
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_chargeable_weight_uses_higher_weight():
+    import billing
+    assert billing.chargeable_weight(2, 40, 30, 20) == 5
