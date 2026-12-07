@@ -121,3 +121,8 @@ def test_chargeable_weight_uses_higher_weight():
 def test_parse_amount_with_comma():
     import billing
     assert billing.parse_amount("Rs 1,250") == 1250
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_discount_percent_includes_threshold():
+    import billing
+    assert billing.discount_percent(5000) == 5
+    assert billing.discount_percent(20000) == 10
