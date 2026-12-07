@@ -1,4 +1,4 @@
-
+import heapq
 def binary_search(sorted_items, target):
     """Find target in a sorted list and return its index, or -1."""
     low = 0
@@ -87,3 +87,46 @@ def build_graph(rows):
         graph[town_b][town_a] = km
 
     return graph
+# AI-assisted (ChatGPT), checked and tested by me.
+def shortest_route(graph, start, end):
+    """Return the shortest distance and route using Dijkstra's algorithm."""
+    if start not in graph:
+        raise ValueError(f"Unknown town: {start}")
+    if end not in graph:
+        raise ValueError(f"Unknown town: {end}")
+
+    distances = {start: 0}
+    previous = {}
+    priority_queue = [(0, start)]
+
+    while priority_queue:
+        current_distance, current_town = heapq.heappop(priority_queue)
+
+        if current_distance != distances[current_town]:
+            continue
+
+        if current_town == end:
+            break
+
+        for neighbor, distance in graph[current_town].items():
+            new_distance = current_distance + distance
+
+            if new_distance < distances.get(neighbor, float("inf")):
+                distances[neighbor] = new_distance
+                previous[neighbor] = current_town
+                heapq.heappush(priority_queue, (new_distance, neighbor))
+
+    if end not in distances:
+        return None, []
+
+    route = []
+    current_town = end
+
+    while current_town != start:
+        route.append(current_town)
+        current_town = previous[current_town]
+
+    route.append(start)
+    route.reverse()
+
+    return distances[end], route
