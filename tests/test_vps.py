@@ -109,3 +109,7 @@ def test_hub_status_count_and_iteration():
         "VPS1020",
         "VPS1021",
     ]
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_round_up_kg_rounds_up():
+    import billing
+    assert billing.round_up_kg(2.3) == 3
