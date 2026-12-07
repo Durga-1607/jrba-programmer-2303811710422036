@@ -70,3 +70,20 @@ def top_k_heaviest(parcels, k):
     ordered = merge_sort(parcels, key=lambda p: (-p[1], p[0]))
 
     return [parcel_id for parcel_id, weight in ordered[:k]]
+
+# AI-assisted (ChatGPT), checked and tested by me.
+def build_graph(rows):
+    """Build an undirected weighted graph from road records."""
+    graph = {}
+
+    for town_a, town_b, km in rows:
+        if town_a not in graph:
+            graph[town_a] = {}
+
+        if town_b not in graph:
+            graph[town_b] = {}
+
+        graph[town_a][town_b] = km
+        graph[town_b][town_a] = km
+
+    return graph
