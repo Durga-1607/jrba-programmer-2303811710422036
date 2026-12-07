@@ -15,3 +15,34 @@ def binary_search(sorted_items, target):
             high = mid - 1
 
     return -1
+
+# AI-assisted (ChatGPT), checked and tested by me.
+def merge_sort(items, key=None):
+    """Return a new stable list sorted in ascending order."""
+    if key is None:
+        key = lambda item: item
+
+    if len(items) <= 1:
+        return items.copy()
+
+    middle = len(items) // 2
+
+    left = merge_sort(items[:middle], key)
+    right = merge_sort(items[middle:], key)
+
+    result = []
+    i = 0
+    j = 0
+
+    while i < len(left) and j < len(right):
+        if key(left[i]) <= key(right[j]):
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
