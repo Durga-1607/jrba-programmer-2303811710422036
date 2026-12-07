@@ -46,3 +46,17 @@ def merge_sort(items, key=None):
     result.extend(right[j:])
 
     return result
+
+# AI-assisted (ChatGPT), checked and tested by me.
+def find_duplicates(ids):
+    """Return duplicate IDs once each, in alphabetical order."""
+    seen = set()
+    duplicates = set()
+
+    for parcel_id in ids:
+        if parcel_id in seen:
+            duplicates.add(parcel_id)
+        else:
+            seen.add(parcel_id)
+
+    return sorted(duplicates)
