@@ -117,3 +117,7 @@ def test_round_up_kg_rounds_up():
 def test_chargeable_weight_uses_higher_weight():
     import billing
     assert billing.chargeable_weight(2, 40, 30, 20) == 5
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_parse_amount_with_comma():
+    import billing
+    assert billing.parse_amount("Rs 1,250") == 1250
