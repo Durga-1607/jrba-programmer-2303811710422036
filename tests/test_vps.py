@@ -1,6 +1,10 @@
 # AI-assisted (ChatGPT), checked and tested by me.
 import pytest
-
+# AI-assisted (ChatGPT), checked and tested by me.
+import algorithms
+import billing
+import models
+import vps
 from models import (
     StandardParcel,
     ExpressParcel,
@@ -151,3 +155,26 @@ def test_invoice_total_includes_first_line():
     assert result["discount"] == 275
     assert result["gst"] == 940
     assert result["total"] == 6165
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_invoice_total_empty_lines():
+    import billing
+
+    result = billing.invoice_total([])
+
+    assert result == {
+        "subtotal": 0,
+        "discount": 0,
+        "gst": 0,
+        "total": 0,
+    }
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_binary_search_finds_item():
+    assert algorithms.binary_search([3, 8, 15, 21], 15) == 2
+
+
+def test_merge_sort_sorts_numbers():
+    assert algorithms.merge_sort([5, 2, 8, 1]) == [1, 2, 5, 8]
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_summary_command(capsys):
+    assert vps.main(["summary", "data/bookings.csv"]) == 0
+    assert "Valid bookings: 11" in capsys.readouterr().out
