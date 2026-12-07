@@ -136,3 +136,18 @@ def test_add_line_starts_new_list_each_time():
     assert len(first) == 1
     assert len(second) == 1
     assert second[0]["description"] == "Packing"
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_invoice_total_includes_first_line():
+    import billing
+
+    lines = [
+        {"description": "Delivery", "amount": 3000},
+        {"description": "Packing", "amount": 2500},
+    ]
+
+    result = billing.invoice_total(lines)
+
+    assert result["subtotal"] == 5500
+    assert result["discount"] == 275
+    assert result["gst"] == 940
+    assert result["total"] == 6165
