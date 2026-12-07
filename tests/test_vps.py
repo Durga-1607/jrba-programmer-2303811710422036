@@ -126,3 +126,13 @@ def test_discount_percent_includes_threshold():
     import billing
     assert billing.discount_percent(5000) == 5
     assert billing.discount_percent(20000) == 10
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_add_line_starts_new_list_each_time():
+    import billing
+
+    first = billing.add_line("Delivery", 100)
+    second = billing.add_line("Packing", 50)
+
+    assert len(first) == 1
+    assert len(second) == 1
+    assert second[0]["description"] == "Packing"
