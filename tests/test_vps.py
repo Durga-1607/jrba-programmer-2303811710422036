@@ -1,0 +1,111 @@
+# AI-assisted (ChatGPT), checked and tested by me.
+import pytest
+
+from models import (
+    StandardParcel,
+    ExpressParcel,
+    FragileParcel,
+)
+
+
+def test_parcel_billable_kg():
+    parcel = StandardParcel("VPS1001", "Durga", "Madurai", 2.5)
+    assert parcel.billable_kg() == 3
+
+
+def test_parcel_charges():
+    standard = StandardParcel("VPS1001", "Durga", "Madurai", 2.5)
+    express = ExpressParcel("VPS1002", "Arun", "Chennai", 3)
+    fragile = FragileParcel("VPS1003", "Priya", "Trichy", 1.5)
+
+    assert standard.charge() == 100
+    assert express.charge() == 150
+    assert fragile.charge() == 105
+    # AI-assisted (ChatGPT), checked and tested by me.
+from models import InvalidStatusError
+
+
+def test_parcel_status_history():
+    parcel = StandardParcel("VPS1004", "Durga", "Madurai", 2.5)
+
+    parcel.advance()
+    parcel.advance()
+    parcel.advance()
+
+    assert parcel.status == "DELIVERED"
+    assert parcel.history == [
+        "BOOKED",
+        "IN_TRANSIT",
+        "OUT_FOR_DELIVERY",
+        "DELIVERED",
+    ]
+
+
+def test_invalid_status_transition():
+    parcel = StandardParcel("VPS1005", "Durga", "Madurai", 2.5)
+
+    with pytest.raises(InvalidStatusError):
+        parcel.mark_returned()
+        # AI-assisted (ChatGPT), checked and tested by me.
+from models import Hub, make_parcel
+
+
+def test_hub_add_find_and_filter():
+    hub = Hub("Trichy Hub")
+    p1 = make_parcel("VPS1010", "Durga", "Madurai", 2.5, "standard")
+    p2 = make_parcel("VPS1011", "Arun", "Chennai", 3, "express")
+    p3 = make_parcel("VPS1012", "Priya", "Madurai", 1.5, "fragile")
+
+    hub.add(p1)
+    hub.add(p2)
+    hub.add(p3)
+
+    assert len(hub) == 3
+    assert hub.find("VPS1010") is p1
+    assert hub.find("VPS9999") is None
+    assert [p.parcel_id for p in hub.parcels_for("Madurai")] == [
+        "VPS1010", "VPS1012"
+    ]
+
+
+def test_hub_duplicate_id():
+    hub = Hub("Trichy Hub")
+    parcel = make_parcel("VPS1013", "Durga", "Madurai", 2, "standard")
+    hub.add(parcel)
+
+    with pytest.raises(ValueError, match="Duplicate parcel id"):
+        hub.add(parcel)
+
+
+def test_hub_revenue_excludes_returned():
+    hub = Hub("Trichy Hub")
+    p1 = make_parcel("VPS1014", "Durga", "Madurai", 2.5, "standard")
+    p2 = make_parcel("VPS1015", "Arun", "Chennai", 3, "express")
+
+    hub.add(p1)
+    hub.add(p2)
+    p2.advance()
+    p2.mark_returned()
+
+    assert hub.total_revenue() == 100
+    # AI-assisted (ChatGPT), checked and tested by me.
+def test_hub_status_count_and_iteration():
+    hub = Hub("Trichy Hub")
+
+    p1 = make_parcel("VPS1020", "Durga", "Madurai", 2.5, "standard")
+    p2 = make_parcel("VPS1021", "Arun", "Chennai", 3, "express")
+
+    hub.add(p1)
+    hub.add(p2)
+
+    p1.advance()
+
+    assert hub.count_by_status() == {
+        "IN_TRANSIT": 1,
+        "BOOKED": 1,
+    }
+
+    assert [p.parcel_id for p in hub] == [
+        "VPS1020",
+        "VPS1021",
+    ]
